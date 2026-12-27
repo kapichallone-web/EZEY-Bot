@@ -1,4 +1,6 @@
-import bot
+"""Windows entry point: python main.py"""
+
+from bot import main
 
 if __name__ == "__main__":
-    bot.main()
+    main()

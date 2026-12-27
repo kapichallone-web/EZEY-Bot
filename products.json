@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "អាវយឺតកប៉ូឡូ",
+    "price": 12.0,
+    "description": "អាវយឺតសាច់ទន់ សម្រាប់ស្លៀកប្រចាំថ្ងៃ មានច្រើនពណ៌។",
+    "photo": "media/products/polo.jpg"
+  },
+  {
+    "id": 2,
+    "name": "ខោខូវប៊យ",
+    "price": 18.5,
+    "description": "ខោខូវប៊យសាច់ក្រាស់ ស័ក្តិសមសម្រាប់ការងារ និងដើរលេង។",
+    "photo": "media/products/jeans.jpg"
+  },
+  {
+    "id": 3,
+    "name": "ក្រែមការពារកម្តៅថ្ងៃ",
+    "price": 8.0,
+    "description": "ក្រែម SPF50 ការពារស្បែកពីពន្លឺថ្ងៃ ស្រាល មិនស្អិត។",
+    "photo": "media/products/sunscreen.jpg"
+  },
+  {
+    "id": 4,
+    "name": "ក្រែមផ្តល់សំណើម",
+    "price": 6.5,
+    "description": "ក្រែមផ្តល់សំណើមសម្រាប់ស្បែកមុខ ប្រើបានរៀងរាល់ថ្ងៃ។",
+    "photo": "media/products/moisturizer.jpg"
+  },
+  {
+    "id": 5,
+    "name": "ខ្សែសាកទូរស័ព្ទ Type-C",
+    "price": 3.5,
+    "description": "ខ្សែសាក Type-C ប្រវែង ១ ម៉ែត្រ សាកបានលឿន និងធន់។",
+    "photo": "media/products/cable.jpg"
+  },
+  {
+    "id": 6,
+    "name": "កាសឥតខ្សែ",
+    "price": 15.0,
+    "description": "កាស Bluetooth សំឡេងច្បាស់ ថ្មកាន់បានយូរ សម្រាប់ប្រើប្រចាំថ្ងៃ។",
+    "photo": "media/products/earbuds.jpg"
+  }
+]
