@@ -20,9 +20,11 @@ def test_captions_keep_style_links():
 
 
 def test_no_hardcoded_bot_token():
-    source = open("config.py", encoding="utf-8").read()
-    assert "AAG" not in source
-    assert "8828926827" not in source
+    for name in ("config.py", "bot.py"):
+        source = open(name, encoding="utf-8").read()
+        assert "AAG" not in source
+        assert "8828926827" not in source
+        assert "9146810864" not in source
 
 
 def test_style_media_files_exist():

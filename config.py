@@ -2,10 +2,32 @@ import os
 from pathlib import Path
 
 # Lotto 8888 Telegram auto-reply bot
-# Token must come from the environment. Never commit a real token.
+# Token must come from the environment or a local .env file. Never commit a real token.
 
 BASE_DIR = Path(__file__).resolve().parent
 ONEDRIVE_BOT_CODE = Path(r"C:\Users\USER\OneDrive\Bot Code")
+
+
+def _load_dotenv():
+    """Load KEY=VALUE pairs from .env without overriding real environment variables."""
+    for env_path in (BASE_DIR / ".env", ONEDRIVE_BOT_CODE / ".env"):
+        if not env_path.is_file():
+            continue
+        try:
+            for raw in env_path.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+        except OSError:
+            continue
+
+
+_load_dotenv()
 
 
 def _first_existing(*candidates):
