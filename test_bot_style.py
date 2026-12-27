@@ -23,3 +23,10 @@ def test_no_hardcoded_bot_token():
     source = open("config.py", encoding="utf-8").read()
     assert "AAG" not in source
     assert "8828926827" not in source
+
+
+def test_style_media_files_exist():
+    assert config.WELCOME_VIDEO.is_file()
+    assert config.ACCOUNT_VIDEO.is_file()
+    assert config.REGISTER_PHOTO.is_file()
+    assert config.POSTER_5PCT.is_file()
