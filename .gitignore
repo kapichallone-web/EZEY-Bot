@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+shop.db
+shop.db-journal
+.pytest_cache/
+dist/
+*.zip

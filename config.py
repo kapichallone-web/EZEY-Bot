@@ -1,45 +1,50 @@
+"""Load runtime settings from environment variables / .env."""
+
+from __future__ import annotations
+
 import os
+from pathlib import Path
 
-# Configuration for Telegram Auto Reply Bot (@Botteasads_bot)
+from dotenv import load_dotenv
 
-BOT_TOKEN = os.getenv("TELEGRAM_TOKEN") or os.getenv("TELEGREAM_TOKEN") or os.getenv("BOT_TOKEN", "8828926827:AAGTC0Mc3UV0NMiwNLC8Du6wbxiHDdzvINg")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AQ.Ab8RN6JkVEgPsl-bxbODU0yWQ35RHnNa9NyVqCB8B97KvrOhmw")
-CHANNEL_URL = "https://t.me/F7_service"
-CHANNEL_HANDLE = "@F7_service"
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-# Poster Image Links
-POSTER_WELCOME = "https://plain-apac-prod-public.komododecks.com/202608/01/jRYAXnQgz6SUkTRmvH6S/image.png"
-POSTER_ACCOUNT = "https://plain-apac-prod-public.komododecks.com/202608/05/JxXKbCEqDKvcU6nDcUQf/image.png"
-POSTER_CONTACT = "https://plain-apac-prod-public.komododecks.com/202608/05/tCG5s28k1PK2dA1h7k27/image.png"
+BOT_TOKEN = (os.getenv("BOT_TOKEN") or "").strip()
+CHANNEL_URL = (os.getenv("CHANNEL_URL") or "").strip()
+ADMIN_ID_RAW = (os.getenv("ADMIN_ID") or "").strip()
 
-# Texts (Using HTML formatting for Telegram stability)
-WELCOME_TEXT = (
-    "<b>🎉 សូមស្វាគមន៍មកកាន់ (@F7_service)</b>\n\n"
-    "✅ ផ្តល់សេវាកម្មរហ័សទាន់ចិត្ត 24/7 ✅ មានទំនុកចិត្ត និង សុវត្ថិភាពខ្ពស់\n"
-    "👉 សូមជ្រើសរើសប៊ូតុងខាងក្រោមដើម្បីបង្កើតអាខោន ឬ ទំនាក់ទំនងផ្ទាល់៖"
-)
+PRODUCTS_FILE = BASE_DIR / "products.json"
+DATABASE_FILE = BASE_DIR / "shop.db"
+MEDIA_DIR = BASE_DIR / "media"
+WELCOME_VIDEO = MEDIA_DIR / "welcome.mp4"
+PROMO_IMAGE = MEDIA_DIR / "promo.jpg"
 
-ACCOUNT_TEXT = (
-    "<b>🎉 សូមស្វាគមន៍មកកាន់ (@F7_service)</b>\n\n"
-    "<b>🎁 បង្កើតអាខោនFree</b>\n"
-    "✅ ផ្តល់សេវាកម្មរហ័សទាន់ចិត្ត 24/7 ✅ មានទំនុកចិត្ត និង សុវត្ថិភាពខ្ពស់\n\n"
-    "👉 សូមចុចប៊ូតុងខាងក្រោមដើម្បីចូលទៅកាន់ @F7_service បង្កើតអាខោនដោយឥតគិតថ្លៃ!"
-)
+MIN_QUANTITY = 1
+MAX_QUANTITY = 99
+MIN_ADDRESS_LENGTH = 5
 
-CONTACT_TEXT = (
-    "<b>🎉 សូមស្វាគមន៍មកកាន់ (@F7_service)</b>\n\n"
-    "<b>💬 ទំនាក់ទំនងផ្ទាល់</b>\n"
-    "✅ ផ្តល់សេវាកម្មរហ័សទាន់ចិត្ត 24/7 ✅ មានទំនុកចិត្ត និង សុវត្ថិភាពខ្ពស់\n\n"
-    "👉 សូមចុចប៊ូតុងខាងក្រោមដើម្បីទំនាក់ទំនងផ្ទាល់ជាមួយ @F7_service!"
-)
 
-# Button Labels (exact matching for user clicks)
-BTN_ACCOUNT = "បើកអាខោនFree"
-BTN_CONTACT = "ទំំនាក់ទំនងផ្ទាល"
+def parse_admin_id(value: str) -> int:
+    if not value:
+        raise ValueError("ADMIN_ID is missing")
+    try:
+        admin_id = int(value)
+    except ValueError as exc:
+        raise ValueError("ADMIN_ID must be a numeric Telegram user id") from exc
+    if admin_id <= 0:
+        raise ValueError("ADMIN_ID must be a positive Telegram user id")
+    return admin_id
 
-# Menu Commands Setup
-BOT_COMMANDS = [
-    ("start", "🎉 ចាប់ផ្តើម (Start Bot)"),
-    ("account", "🎁 បង្កើតអាខោនFree"),
-    ("contact", "💬 ទំនាក់ទំនងផ្ទាល់"),
-]
+
+def validate_settings() -> int:
+    if not BOT_TOKEN:
+        raise ValueError("BOT_TOKEN is missing. Copy .env.example to .env and fill in the values.")
+    if not CHANNEL_URL:
+        raise ValueError("CHANNEL_URL is missing. Copy .env.example to .env and fill in the values.")
+    if not (CHANNEL_URL.startswith("https://t.me/") or CHANNEL_URL.startswith("http://t.me/") or CHANNEL_URL.startswith("https://telegram.me/")):
+        raise ValueError("CHANNEL_URL must be a Telegram link such as https://t.me/your_channel")
+    return parse_admin_id(ADMIN_ID_RAW)
+
+
+ADMIN_ID = parse_admin_id(ADMIN_ID_RAW) if ADMIN_ID_RAW.isdigit() else 0
